@@ -70,12 +70,7 @@ public class WaveManager : MonoBehaviour
     // Apelat de WaveSpawner pentru fiecare inamic spawnat
     public void RegisterEnemy(HealthModule enemyHealth)
     {
-        if (enemyHealth == null)
-        {
-            Debug.LogWarning("RegisterEnemy: inamicul nu are HealthModule, nu va fi numarat.");
-            return;
-        }
-
+        
         aliveEnemies++;
 
         Action handleDeath = null;

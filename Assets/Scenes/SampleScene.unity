@@ -383,25 +383,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d730ef9a4f338b8e80cbf0172c9b281, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveSpawner
-  waveGold: 100
-  costPerCube: 5
-  goldIncreasePerWave: 0
-  spawnPoint: {fileID: 81533053}
-  enemyPrefab: {fileID: 5983314543746905616, guid: 3b40d281e103aa1b2ada71c535a43204, type: 3}
-  enemyPrefabs: []
-  spawnPoints:
-  - {fileID: 81533053}
-  - {fileID: 486003450}
-  - {fileID: 1289377670}
-  - {fileID: 2051318744}
-  - {fileID: 1067774690}
-  - {fileID: 1517375879}
-  - {fileID: 586320730}
-  - {fileID: 49871794}
-  - {fileID: 1764855858}
-  - {fileID: 1758598453}
-  - {fileID: 1832497774}
-  - {fileID: 1158006003}
+  WaveGold: 50
+  CostPerUnit: 5
+  GoldIncreasePerWave: 0
+  EnemyPrefab: {fileID: 8694658627514380880, guid: 6e263a08b4b6809da9201a19ee42b84d, type: 3}
+  unitsPerGroup: 5
+  EnemyPrefabs:
+  - enemy: {fileID: 8694658627514380880, guid: 6e263a08b4b6809da9201a19ee42b84d, type: 3}
+    cost: 5
+  - enemy: {fileID: 5983314543746905616, guid: 3b40d281e103aa1b2ada71c535a43204, type: 3}
+    cost: 5
+  SpawnPoints:
+  - {fileID: 6658127287926804906}
+  - {fileID: 8045608035915057167}
+  - {fileID: 7719725452661668413}
+  - {fileID: 4865702726975519958}
+  - {fileID: 178888672019924852}
+  - {fileID: 1159634860921944903}
+  - {fileID: 2483718221842631714}
+  - {fileID: 5893694104976918336}
+  - {fileID: 9135231860006046332}
+  - {fileID: 4201112075432384768}
+  - {fileID: 6160739264728768713}
+  - {fileID: 9060037853807396742}
 --- !u!4 &135686686
 Transform:
   m_ObjectHideFlags: 0
@@ -1054,6 +1058,7 @@ Transform:
   - {fileID: 1985440143}
   - {fileID: 1377393640}
   - {fileID: 135686686}
+  - {fileID: 2098766795}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &852904037
@@ -2905,6 +2910,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4126944381987898102, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
   m_PrefabInstance: {fileID: 1165636992}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2098766794
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2098766795}
+  - component: {fileID: 2098766796}
+  m_Layer: 0
+  m_Name: WaveManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2098766795
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2098766794}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 12.98349, y: 0, z: 27.676891}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 804461903}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2098766796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2098766794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2040ebe8875553eecb233be8cf44b525, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaveManager
+  firstWaveDelay: 3
+  timeBetweenWaves: 3
+  autoStartNextWave: 1
 --- !u!4 &2468613796209624
 Transform:
   m_ObjectHideFlags: 0

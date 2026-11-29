@@ -112,7 +112,10 @@ public class WaveSpawner : MonoBehaviour
 
     private void SpawnUnit(GameObject unitPrefab, Vector3 position, Transform parent)
     {
-        Instantiate(unitPrefab, position, Quaternion.identity, parent);
+        GameObject spawned = Instantiate(unitPrefab, position, Quaternion.identity, parent);
+        
+        HealthModule health = spawned.GetComponentInChildren<HealthModule>();
+        WaveManager.Instance.RegisterEnemy(health);
     }   
     
 }
