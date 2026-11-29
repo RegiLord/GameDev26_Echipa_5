@@ -1,7 +1,8 @@
 using System;
 using UnityEngine;
+using UnityEngine.AI;
 
-[RequireComponent(typeof(CharacterController))]
+[RequireComponent(typeof(NavMeshAgent))]
 public class MovementModule : Module
 {
     [SerializeField] private float speed;
@@ -19,11 +20,12 @@ public class MovementModule : Module
     private bool startedMoving = false;
     private Vector3 destination;
     private float stopRange;
-    private CharacterController characterController;
+    private NavMeshAgent navMeshAgent;
 
     void Awake()
     {
-        characterController = GetComponent<CharacterController>();
+        navMeshAgent = GetComponent<NavMeshAgent>();
+        navMeshAgent.speed = speed;
     }
     
     public bool MoveTo(Vector3 destination, float stopRange)
@@ -32,9 +34,12 @@ public class MovementModule : Module
         if (distance <= stopRange)
         {
             TargetReached?.Invoke();
+            navMeshAgent.ResetPath();
             return true; // Has reached destination
         }
-
+        
+        navMeshAgent.isStopped = false;
+        navMeshAgent.SetDestination(destination);
         this.destination = destination;
         this.stopRange = stopRange;
         startedMoving = true;
@@ -50,12 +55,8 @@ public class MovementModule : Module
         if (distance <= stopRange)
         {
             startedMoving = false;
+            navMeshAgent.ResetPath();
             TargetReached?.Invoke();
-            return;
         }
-        
-        // Start moving towards object at speed;
-        Vector3 direction = speed * Time.deltaTime * (destination - transform.position).normalized;
-        characterController.Move(direction);
     }
 }

@@ -28,6 +28,7 @@ public class AttackModule : Module
     public bool InCooldown => inCooldown;
     
     public event Action<float> OnAttack;
+    public event Action<GameObject> OnAttackTarget;
     
     public void AttackTarget(GameObject target)
     {
@@ -51,6 +52,7 @@ public class AttackModule : Module
 
         inCooldown = true;
         OnAttack?.Invoke(attack);
+        OnAttackTarget?.Invoke(target);
         
         // momentarily a naive implementation mainly for debugging
         healthModule.TakeDamage(Attack);
