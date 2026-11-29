@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class FixedCamera : MonoBehaviour
 {
     [Header("Movement")]
-    public float panSpeed = 30f;
+    public float panSpeed = 1f;
 
     [Header("Rotation")]
     public float horizontalRotationSpeed = 175f;
@@ -13,7 +13,7 @@ public class FixedCamera : MonoBehaviour
     public float maxPitchAngle = 85f;
 
     [Header("Zoom")]
-    public float zoomSpeed = 1.35f;
+    public float zoomSpeed = 7.5f;
     public float minZoomHeight = 5f;
     public float maxZoomHeight = 100f;
 

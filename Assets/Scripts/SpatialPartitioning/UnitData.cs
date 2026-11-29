@@ -16,6 +16,10 @@ public class UnitData : MonoBehaviour
     
     private Renderer[] _childRenderers;
     public int OriginalLayer { get; private set; }
+    private static int _outlineLayer;
+
+    public event Action OnSelected;
+    public event Action OnDeselected;
     
     void Awake()
     {
@@ -27,11 +31,12 @@ public class UnitData : MonoBehaviour
 
         _childRenderers = GetComponentsInChildren<Renderer>(true);
         OriginalLayer = gameObject.layer;
+
+        OnSelected += HandleSelected;
+        OnDeselected += HandleDeselected;
         
         if (AIController != null)
-        {
             TeamID = AIController.teamID;
-        }
     }
 
     void Start()
@@ -65,7 +70,37 @@ public class UnitData : MonoBehaviour
             GridManager.Instance.RemoveCell(CellData);
     }
 
+    private void OnDestroy()
+    {
+        OnSelected -= HandleSelected;
+        OnDeselected -= HandleDeselected;
+    }
+
+
+    // actions
+    public void Select()
+    {
+        OnSelected?.Invoke();
+    } 
+    public void Deselect()
+    {
+        OnDeselected?.Invoke();
+    } 
     
+    private void HandleSelected()
+    {
+        SetLayer(LayerMask.NameToLayer("Outline"));
+    }
+
+    private void HandleDeselected()
+    {
+        SetLayer(OriginalLayer);
+    }
+    
+    
+    
+    
+    // other functions
     public void SetLayer(int targetLayer)
     {
         for (int i = 0; i < _childRenderers.Length; i++)

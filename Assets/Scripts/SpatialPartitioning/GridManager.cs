@@ -144,7 +144,7 @@ public class GridManager : MonoBehaviour
         List<UnitData> units = new List<UnitData>();
         for (int i = index1.Item1; i <= index2.Item1; i++)
         {
-            for (int j = index1.Item1; j <= index2.Item2; j++)
+            for (int j = index1.Item2; j <= index2.Item2; j++)
             {
                 var newIndex = (i, j);
 
