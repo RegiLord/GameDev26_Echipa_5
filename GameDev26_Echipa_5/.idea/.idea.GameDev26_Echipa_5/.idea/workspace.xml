@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="25d17785-8af9-40bc-b01d-68875273adb4" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.49608504434831" />
+      <entry key="MS500" value="2.8312146941373957" />
+      <entry key="S2" value="3.625668663384166" />
+      <entry key="S5" value="3.8452902445312134" />
+      <entry key="S10" value="4.096693885359318" />
+      <entry key="S30" value="7.710950511442941" />
+      <entry key="S60" value="12.868194315345372" />
+      <entry key="M2" value="18.99854005455494" />
+      <entry key="M5" value="32.44135921506084" />
+      <entry key="M10" value="45.212570412540465" />
+      <entry key="M15" value="51.913657807113346" />
+      <entry key="M30" value="64.15740327932934" />
+      <entry key="H1" value="84.06787081383527" />
+      <entry key="H2" value="108.71940369372291" />
+      <entry key="H4" value="129.31739969792355" />
+      <entry key="D1" value="153.2603735074188" />
+      <entry key="W1" value="158.15810278671253" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0021526631389595E-235" />
+      <entry key="MS500" value="1.0004301623892057E-47" />
+      <entry key="S2" value="1.7784706164279374E-12" />
+      <entry key="S5" value="1.9953481270397328E-5" />
+      <entry key="S10" value="0.004466931975125359" />
+      <entry key="S30" value="0.16469169600998085" />
+      <entry key="S60" value="0.40667515706508617" />
+      <entry key="M2" value="0.6662610889036229" />
+      <entry key="M5" value="1.0783357120450807" />
+      <entry key="M10" value="1.408251799527379" />
+      <entry key="M15" value="1.5846828438283629" />
+      <entry key="M30" value="2.0831653243959662" />
+      <entry key="H1" value="3.252447330743288" />
+      <entry key="H2" value="4.804659802052588" />
+      <entry key="H4" value="6.114107504191602" />
+      <entry key="D1" value="7.635776048679555" />
+      <entry key="W1" value="7.946591516398426" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.4244503379592999" />
+      <entry key="MS500" value="2.796506443116894" />
+      <entry key="S2" value="3.613932453271025" />
+      <entry key="S5" value="3.8396605812569" />
+      <entry key="S10" value="4.085503021415493" />
+      <entry key="S30" value="7.803062801639195" />
+      <entry key="S60" value="13.19750418154045" />
+      <entry key="M2" value="19.60570961126975" />
+      <entry key="M5" value="33.48368365892756" />
+      <entry key="M10" value="46.597896879595616" />
+      <entry key="M15" value="53.481368606683354" />
+      <entry key="M30" value="66.2301077113017" />
+      <entry key="H1" value="87.31292274783647" />
+      <entry key="H2" value="113.51890124414282" />
+      <entry key="H4" value="135.42829733619143" />
+      <entry key="D1" value="160.8954912296492" />
+      <entry key="W1" value="166.1045966322378" />
+    </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 8
+}]]></component>
+  <component name="ProjectId" id="3M9DaRqM9F3D4yFntwVW0i5wfgJ" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "cidr.known.project.marker": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "WaveManagement",
+    "nodejs_package_manager_path": "npm"
+  }
+}]]></component>
+  <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
+    <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
+      <option name="EXE_PATH" value="$USER_HOME$/Unity/Hub/Editor/6000.3.26f1/Editor/Unity" />
+      <option name="PROGRAM_PARAMETERS" value="-projectPath $PROJECT_DIR$ -debugCodeOptimization" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="PASS_PARENT_ENVS" value="1" />
+      <option name="ENV_FILE_PATHS" value="" />
+      <option name="REDIRECT_INPUT_PATH" value="" />
+      <option name="MIXED_MODE_DEBUG" value="0" />
+      <method v="2" />
+    </configuration>
+    <configuration name="Unit Tests (batch mode)" type="RunUnityExe" factoryName="Unity Executable">
+      <option name="EXE_PATH" value="$USER_HOME$/Unity/Hub/Editor/6000.3.26f1/Editor/Unity" />
+      <option name="PROGRAM_PARAMETERS" value="-runTests -batchmode -projectPath $PROJECT_DIR$ -testResults Logs/results.xml -logFile Logs/Editor.log -testPlatform EditMode -debugCodeOptimization" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="PASS_PARENT_ENVS" value="1" />
+      <option name="ENV_FILE_PATHS" value="" />
+      <option name="REDIRECT_INPUT_PATH" value="" />
+      <option name="MIXED_MODE_DEBUG" value="0" />
+      <method v="2" />
+    </configuration>
+    <configuration name="Attach to Unity Editor" type="UNITY_DEBUG_RUN_CONFIGURATION" factoryName="Unity Debug" show_console_on_std_err="false" show_console_on_std_out="false" port="50000" address="localhost" useMixedMode="false">
+      <option name="allowRunningInParallel" value="false" />
+      <option name="coreClr" value="false" />
+      <option name="listenPortForConnections" value="false" />
+      <option name="pid" />
+      <option name="projectPathOnTarget" />
+      <option name="selectedOptions">
+        <list />
+      </option>
+      <method v="2" />
+    </configuration>
+    <configuration name="Attach to" type="UnityDevicePlayer" factoryName="UnityAttachToDevicePlayer">
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="25d17785-8af9-40bc-b01d-68875273adb4" name="Changes" comment="" />
+      <created>1794753957980</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1794753957980</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="UnityProjectConfiguration" hasMinimizedUI="true" />
+  <component name="UnityProjectDiscoverer">
+    <option name="hasUnityReference" value="true" />
+    <option name="unityProject" value="true" />
+    <option name="unityProjectFolder" value="true" />
+  </component>
+  <component name="UnityUnitTestConfiguration" currentTestLauncher="Both" />
+  <component name="VcsManagerConfiguration">
+    <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.OperationCanceledException" breakIfHandledByOtherCode="false" displayValue="System.OperationCanceledException" />
+          <option name="timeStamp" value="1" />
+        </breakpoint>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.Threading.Tasks.TaskCanceledException" breakIfHandledByOtherCode="false" displayValue="System.Threading.Tasks.TaskCanceledException" />
+          <option name="timeStamp" value="2" />
+        </breakpoint>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.Threading.ThreadAbortException" breakIfHandledByOtherCode="false" displayValue="System.Threading.ThreadAbortException" />
+          <option name="timeStamp" value="3" />
+        </breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>

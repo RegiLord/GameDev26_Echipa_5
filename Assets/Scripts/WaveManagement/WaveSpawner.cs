@@ -11,97 +11,108 @@ public struct EnemyData
 }
 public class WaveSpawner : MonoBehaviour
 {
-    
-    
-    public int waveGold = 100;            // cat "gold" are wave-ul
-    public int costPerCube = 5;           // cat costa un cub
-    public int goldIncreasePerWave = 0;  // cu cat creste bugetul la fiecare wave nou
-    
-    public Transform spawnPoint;           
-    //public float spawnRadius = 3f;        // Testare Wave ca cerc
-    
-    public GameObject enemyPrefab;        
 
-    public List<EnemyData> enemyPrefabs = new();
-    public List<Transform> spawnPoints = new();
+
+    public int WaveGold = 100;            // cat "gold" are wave-ul
+    public int CostPerUnit = 5;           // cat costa un cub
+    public int GoldIncreasePerWave = 0;  // cu cat creste bugetul la fiecare wave nou
     
-    private int currentWave = 0;
+    //public float spawnRadius = 3f;        // Testare Wave ca cerc
+
+    public GameObject EnemyPrefab;
+    [SerializeField] int unitsPerGroup = 5;   
+    public List<EnemyData> EnemyPrefabs = new();
+    public List<Transform> SpawnPoints = new();
+
+    // Numarul wave ului e acum tinut in WaveManager
 
     void Start()
     {
-        SpawnWave();
+        WaveManager.Instance.WaveStarted += OnWaveStarted;
     }
 
-    // Click dreapta pe componenta in Inspector -> "Spawn Wave" ca sa testezi in Play Mode
-    [ContextMenu("Spawn Wave")]
-    public void SpawnWave()
+    void OnDestroy()
     {
-        GameObject waveParent = new GameObject("Wave" + currentWave);
-        currentWave++;
-        int gold = waveGold + (currentWave - 1) * goldIncreasePerWave; //gold pe wave-ul curent
+        if (WaveManager.Instance != null)
+            WaveManager.Instance.WaveStarted -= OnWaveStarted;
+    }
 
-        // STEFAN COMMENT: Trebuie schimbat ca sa suporte mai multe unituri
+    private void OnWaveStarted(int waveNumber)
+    {
+        SpawnWave(waveNumber);
+    }
+    
+    [ContextMenu("Start Next Wave")]
+    private void StartNextWaveFromMenu()
+    {
+        if (WaveManager.Instance != null)
+            WaveManager.Instance.StartNextWave();
+    }
 
-        int cubeCount = gold / costPerCube; //Nr unituri alocate
-        //TO DO: extindere pe mai multe clase de unituri cu Preturi diferite.
+    public void SpawnWave(int waveNumber)
+    {
+        GameObject waveParent = new GameObject("Wave" + waveNumber);
+        int gold = WaveGold + (waveNumber - 1) * GoldIncreasePerWave;
+        // Pentrut testing pana la Difficulty ramping etc.
+        int totalUnits = gold / CostPerUnit;
+        // Debug.Log("Wave " + waveNumber + ": " + gold + " gold -> " + totalUnits + " unități");
+        int groupNumber = 0;
+        int remainingUnits = totalUnits;
 
-        // Setare punct implicita
-        //Vector3 center = spawnPoint != null ? spawnPoint.position : transform.position;
-
-        Vector3 center = Vector3.zero;
-        if (spawnPoints.Count > 0)
+        while (remainingUnits > 0)
         {
-            int index = Random.Range(0, spawnPoints.Count);
-            center =  spawnPoints[index].position;
-        }
-        
-        Debug.Log("Wave " + currentWave + ": " + gold + " gold -> " + cubeCount + " cuburi");
+            int unitsInThisGroup = Mathf.Min(unitsPerGroup, remainingUnits);
 
-        //Cube Spawning
-
-        float DistGrupuri = 4f; //Distanta intre formatiuni 
-        float DistUnitati = 1.5f;
-        
-        Vector2 offset = new Vector2(0.0f, 0.0f);
-        for (int i = 0; i < cubeCount; i++)  
-        {
-            int group = i / 4;          // nr grupului (cate 4)
-            int inGroup = i % 4;        // pozitia pe grid(al catelea este)
-            
-            Transform groupParent;
-            if (inGroup == 0)
+            // Alegem un SpawnPoint random pentru grup
+            Vector3 spawnPos = transform.position;
+            if (SpawnPoints.Count > 0)
             {
-                GameObject g = new GameObject("Group" + group);
-                g.transform.SetParent(waveParent.transform);
-                groupParent = g.transform;
-            }
-            else
-            {
-                groupParent = waveParent.transform.GetChild(group);   // grupul deja creat
+                int spawnIndex = Random.Range(0, SpawnPoints.Count);
+                spawnPos = SpawnPoints[spawnIndex].position;
             }
 
-            float x = group * DistGrupuri + (inGroup % 2) * DistUnitati;   
-            float z = (inGroup / 2) * 1.5f;//0 fata 1 spate(relativ momentan)
-            Vector3 position = center + new Vector3(x, 0.5f, z);
+            // Alegem un prefab random din lista
+            EnemyData selected = EnemyPrefabs[Random.Range(0, EnemyPrefabs.Count)];
+            GameObject selectedUnit = selected.enemy;
+            int unitCost = selected.cost;
 
-            SpawnUnit(position, groupParent);
+            SpawnGroup(spawnPos, selectedUnit, groupNumber, unitsInThisGroup, waveParent.transform);
+
+            remainingUnits -= unitsInThisGroup;
+            groupNumber++;
         }
     }
-    //Instantierea Uniturilor
-    void SpawnUnit(Vector3 position, Transform parent)
+
+    public void SpawnGroup(Vector3 position, GameObject unitPrefab, int groupNumber, int unitCount, Transform waveParent)
     {
-        GameObject unit;
+        float distUnitati = 1.5f;
+        float distRanduri = 1.5f;
 
-        if (enemyPrefab != null)
+        GameObject groupObj = new GameObject("Group" + groupNumber);
+        groupObj.transform.position = position;
+        groupObj.transform.SetParent(waveParent);
+
+        int coloane = Mathf.CeilToInt(Mathf.Sqrt(unitCount));
+
+        for (int i = 0; i < unitCount; i++)
         {
-            unit = Instantiate(enemyPrefab, position, Quaternion.identity);
+            int row = i / coloane;
+            int col = i % coloane;
+
+            int unitsInThisRow = Mathf.Min(coloane, unitCount - row * coloane);
+
+            float rowOffsetX = (unitsInThisRow - 1) * distUnitati * 0.5f;
+            float x = col * distUnitati - rowOffsetX;
+            float z = row * distRanduri;
+
+            Vector3 unitPosition = position + new Vector3(x, 0.5f, z);
+            SpawnUnit(unitPrefab, unitPosition, groupObj.transform);
         }
-        else
-        {
-            unit = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            unit.transform.position = position;
-        }
-        unit.transform.SetParent(parent);
-        unit.name = "Enemy";
     }
+
+    private void SpawnUnit(GameObject unitPrefab, Vector3 position, Transform parent)
+    {
+        Instantiate(unitPrefab, position, Quaternion.identity, parent);
+    }   
+    
 }
