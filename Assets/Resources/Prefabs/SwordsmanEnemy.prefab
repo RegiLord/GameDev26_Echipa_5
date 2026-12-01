@@ -1094,7 +1094,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf4609e71779cbefd9905c8f253dc5c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovementModule
-  speed: 5
 --- !u!114 &5786152310813644729
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1135,6 +1134,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f896c1635c4b79c3a944c605e45a11cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
+  unitStats: {fileID: 11400000, guid: 7f393e33877af86ea90e2a92d3c745f9, type: 2}
   debugMode: 0
 --- !u!114 &4999356777823466030
 MonoBehaviour:
@@ -1148,8 +1148,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d85f3389b1de4c62b1f909f6fca48951, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthModule
-  maxHealth: 100
-  health: 100
 --- !u!114 &6750394653328954649
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1162,9 +1160,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa8b8ca87142453fba220f88169580a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackModule
-  attack: 20
-  attackSpeed: 1
-  attackRange: 2.5
 --- !u!195 &8265654497555633705
 NavMeshAgent:
   m_ObjectHideFlags: 0

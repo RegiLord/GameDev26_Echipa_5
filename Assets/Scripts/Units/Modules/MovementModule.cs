@@ -1,16 +1,14 @@
 using System;
 using UnityEngine;
 using UnityEngine.AI;
+using Utilities;
 
 [RequireComponent(typeof(NavMeshAgent))]
 public class MovementModule : Module
 {
-    [SerializeField] private float speed;
-    
     public float Speed
     {
-        get => speed; 
-        set => speed = value;
+        get => stats.GetStat(Stat.MoveSpeed); 
     }
     public bool IsMoving => startedMoving;
     public Vector3 Destination => destination;
@@ -24,8 +22,9 @@ public class MovementModule : Module
 
     void Awake()
     {
+        base.Awake();
         navMeshAgent = GetComponent<NavMeshAgent>();
-        navMeshAgent.speed = speed;
+        navMeshAgent.speed = Speed;
     }
     
     public bool MoveTo(Vector3 destination, float stopRange)

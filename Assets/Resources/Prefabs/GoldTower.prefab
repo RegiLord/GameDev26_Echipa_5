@@ -105,8 +105,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d85f3389b1de4c62b1f909f6fca48951, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthModule
-  maxHealth: 100
-  health: 100
 --- !u!114 &7927320288147316618
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -119,6 +117,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f896c1635c4b79c3a944c605e45a11cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
+  unitStats: {fileID: 11400000, guid: 7254bc5c5fd47d6bab345350afa47358, type: 2}
   debugMode: 0
 --- !u!208 &7215921772814683884
 NavMeshObstacle:

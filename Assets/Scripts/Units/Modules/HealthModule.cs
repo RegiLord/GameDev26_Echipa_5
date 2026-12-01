@@ -1,24 +1,31 @@
 using System;
 using UnityEngine;
+using Utilities;
 
 public class HealthModule : Module
 {
-    [SerializeField] private float maxHealth;
-    [SerializeField] private float health;
-    
+    private float health;
     public float Health
     {
         get { return health; }
-        set { health = Mathf.Clamp(value, 0, maxHealth); }
+        set { health = Mathf.Clamp(value, 0, MaxHealth); }
     }
-    public float MaxHealth => maxHealth;
+    public float MaxHealth
+    {
+        get => stats.GetStat(Stat.MaxHealth);
+    }
     
     private bool dead;
     public bool IsDead => dead;
+
+    void Awake()
+    {
+        base.Awake();
+        Health = MaxHealth;
+    }
     
     public event Action<float, float> HealthChanged;
     public event Action OnDeathEvent;
-    
     public virtual void TakeDamage(float damage)
     {
         if (IsDead)
@@ -36,13 +43,18 @@ public class HealthModule : Module
             OnDeath();
         }
         
-        HealthChanged?.Invoke(health, maxHealth);
+        HealthChanged?.Invoke(health, MaxHealth);
     }
-
     public virtual void OnDeath()
     {
         // Momentarily a naive implementation for debugging purposes
-        Destroy(GetComponent<UnitData>());
+        var unitData = GetComponent<UnitData>();
+        if (unitData)
+            unitData.enabled = false;
+        var ai = GetComponent<AIController>();
+        if (ai) 
+            ai.enabled = false;
+        
         Destroy(gameObject, 3.0f);
     }
 }
