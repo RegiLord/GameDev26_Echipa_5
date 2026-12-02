@@ -4,7 +4,7 @@ public class CellData
     // a class reference for UnitData
     public UnitData UnitData { get; private set; }
 
-    // the index of it's current cell
+    // the index of its current cell
     public int x, y;
 
     // The reference to previous and next cell data

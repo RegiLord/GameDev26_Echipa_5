@@ -137,7 +137,7 @@ public class GridManager : MonoBehaviour
     {
         var index1 = getIndexFromPosition(point1);
         var index2 = getIndexFromPosition(point2);
-
+    
         if (index1.Item1 > index2.Item1) (index1.Item1, index2.Item1) = (index2.Item1, index1.Item1);
         if (index1.Item2 > index2.Item2) (index1.Item2, index2.Item2) = (index2.Item2, index1.Item2);
         
@@ -147,10 +147,10 @@ public class GridManager : MonoBehaviour
             for (int j = index1.Item2; j <= index2.Item2; j++)
             {
                 var newIndex = (i, j);
-
+    
                 if (newIndex.Item1 < 0 || newIndex.Item2 < 0 && newIndex.Item1 >= gridSize || newIndex.Item2 >= gridSize)
                     continue;
-
+    
                 var cellUnits = GetUnitsInCell(cells[newIndex.Item1, newIndex.Item2]);
                 units.AddRange(cellUnits);
             }

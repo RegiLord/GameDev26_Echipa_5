@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 04815980e3642a3e5abd3d0fce8bb0b1
+guid: aa58da100f2ba61b0a3e8a311c6fa00e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2736927149447006642
-    second: hud_coin_0
+      213: -205270267638800340
+    second: heart_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,23 +100,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: hud_coin_0
+      name: heart_0
       rect:
         serializedVersion: 2
-        x: 11
-        y: 10
-        width: 41
-        height: 44
+        x: 0
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e46b619224b740ad0800000000000000
-      internalID: -2736927149447006642
+      spriteID: c20a07677cbb62df0800000000000000
+      internalID: -205270267638800340
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: ac7abb15ba7ffbf37bc8c446e45ff268
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      hud_coin_0: -2736927149447006642
+      heart_0: -205270267638800340
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,7 +1,6 @@
-using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.EventSystems;
 using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class ResourceDisplay : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
@@ -23,7 +22,7 @@ public class ResourceDisplay : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
     void Update()
     {
-        if (GameManager.Instance != null)
+        if (GameManager.Instance)
         {
             float amount = GameManager.Instance.GetResourceValue(resourceType);
             valueText.text = FormatNumber(amount);

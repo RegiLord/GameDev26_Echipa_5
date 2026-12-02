@@ -1,0 +1,50 @@
+using System.Collections.Generic;
+using UnityEngine;
+using TMPro;
+
+public class MultiSelectPanel : MonoBehaviour
+{
+    [Header("GUI Elements")]
+    public GameObject panelContent;
+    public TMP_Text headerText;
+    public Transform gridContainer;
+    public UnitPortrait portraitPrefab;
+
+    // event functions
+    void Start()
+    {
+        SelectionManager.Instance.AfterSelection += AfterSelect;
+        if (panelContent) panelContent.SetActive(false);
+    }
+
+    void OnDestroy()
+    {
+        SelectionManager.Instance.AfterSelection -= AfterSelect;
+    }
+
+    
+    
+    // regular functions
+    private void AfterSelect(List<UnitData> selected)
+    {
+        foreach (Transform child in gridContainer)
+        {
+            Destroy(child.gameObject);
+        }
+
+        if (selected == null || selected.Count <= 1)
+        {
+            panelContent.SetActive(false);
+            return;
+        }
+
+        panelContent.SetActive(true);
+        if (headerText) headerText.text = $"Selected Units ({selected.Count})";
+
+        foreach (UnitData unit in selected)
+        {
+            UnitPortrait slot = Instantiate(portraitPrefab, gridContainer);
+            slot.Init(unit);
+        }
+    }
+}
