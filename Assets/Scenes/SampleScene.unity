@@ -1809,10 +1809,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5046441460925758911, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'mixamorig:Spine1'\n\tTransform 'mixamorig:Spine1'\n\tTransform
-        'mixamorig:Spine'\n\tTransform 'mixamorig:Spine'\n\tFrom animation clip 'Temp'"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8921257896897042117, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_Name
@@ -2087,10 +2084,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5046441460925758911, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'mixamorig:Spine1'\n\tTransform 'mixamorig:Spine1'\n\tTransform
-        'mixamorig:Spine'\n\tTransform 'mixamorig:Spine'\n\tFrom animation clip 'Temp'"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8921257896897042117, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_Name
@@ -2331,10 +2325,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5046441460925758911, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'mixamorig:Spine1'\n\tTransform 'mixamorig:Spine1'\n\tTransform
-        'mixamorig:Spine'\n\tTransform 'mixamorig:Spine'\n\tFrom animation clip 'Temp'"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8921257896897042117, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_Name
@@ -2590,10 +2581,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5046441460925758911, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'mixamorig:Spine1'\n\tTransform 'mixamorig:Spine1'\n\tTransform
-        'mixamorig:Spine'\n\tTransform 'mixamorig:Spine'\n\tFrom animation clip 'Temp'"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8921257896897042117, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_Name
@@ -2659,10 +2647,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5046441460925758911, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'mixamorig:Spine1'\n\tTransform 'mixamorig:Spine1'\n\tTransform
-        'mixamorig:Spine'\n\tTransform 'mixamorig:Spine'\n\tFrom animation clip 'Temp'"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8921257896897042117, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_Name
@@ -3040,10 +3025,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5046441460925758911, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'mixamorig:Spine1'\n\tTransform 'mixamorig:Spine1'\n\tTransform
-        'mixamorig:Spine'\n\tTransform 'mixamorig:Spine'\n\tFrom animation clip 'Temp'"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8921257896897042117, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_Name
@@ -3540,10 +3522,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5046441460925758911, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'mixamorig:Spine1'\n\tTransform 'mixamorig:Spine1'\n\tTransform
-        'mixamorig:Spine'\n\tTransform 'mixamorig:Spine'\n\tFrom animation clip 'Temp'"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8921257896897042117, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_Name
@@ -3604,10 +3583,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5046441460925758911, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'mixamorig:Spine1'\n\tTransform 'mixamorig:Spine1'\n\tTransform
-        'mixamorig:Spine'\n\tTransform 'mixamorig:Spine'\n\tFrom animation clip 'Temp'"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8921257896897042117, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_Name
@@ -3765,10 +3741,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5046441460925758911, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'mixamorig:Spine1'\n\tTransform 'mixamorig:Spine1'\n\tTransform
-        'mixamorig:Spine'\n\tTransform 'mixamorig:Spine'\n\tFrom animation clip 'Temp'"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8921257896897042117, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_Name
@@ -4148,10 +4121,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5046441460925758911, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'mixamorig:Spine1'\n\tTransform 'mixamorig:Spine1'\n\tTransform
-        'mixamorig:Spine'\n\tTransform 'mixamorig:Spine'\n\tFrom animation clip 'Temp'"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8921257896897042117, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_Name
@@ -4359,10 +4329,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5046441460925758911, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'mixamorig:Spine1'\n\tTransform 'mixamorig:Spine1'\n\tTransform
-        'mixamorig:Spine'\n\tTransform 'mixamorig:Spine'\n\tFrom animation clip 'Temp'"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8921257896897042117, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_Name
@@ -4423,10 +4390,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5046441460925758911, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'mixamorig:Spine1'\n\tTransform 'mixamorig:Spine1'\n\tTransform
-        'mixamorig:Spine'\n\tTransform 'mixamorig:Spine'\n\tFrom animation clip 'Temp'"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8921257896897042117, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_Name
@@ -4831,10 +4795,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5046441460925758911, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'mixamorig:Spine1'\n\tTransform 'mixamorig:Spine1'\n\tTransform
-        'mixamorig:Spine'\n\tTransform 'mixamorig:Spine'\n\tFrom animation clip 'Temp'"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8921257896897042117, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_Name
@@ -5755,10 +5716,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5046441460925758911, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'mixamorig:Spine1'\n\tTransform 'mixamorig:Spine1'\n\tTransform
-        'mixamorig:Spine'\n\tTransform 'mixamorig:Spine'\n\tFrom animation clip 'Temp'"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8921257896897042117, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_Name
@@ -5829,10 +5787,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5046441460925758911, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'mixamorig:Spine1'\n\tTransform 'mixamorig:Spine1'\n\tTransform
-        'mixamorig:Spine'\n\tTransform 'mixamorig:Spine'\n\tFrom animation clip 'Temp'"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8921257896897042117, guid: 39fa0884d55742482bcf29797347bb24, type: 3}
       propertyPath: m_Name
@@ -103974,6 +103929,7 @@ GameObject:
   - component: {fileID: 6773045753530513776}
   - component: {fileID: 6773045753530513775}
   - component: {fileID: 6773045753530513774}
+  - component: {fileID: 6773045753530513780}
   m_Layer: 0
   m_Name: Aren_Veyr
   m_TagString: Untagged
@@ -112454,7 +112410,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf4609e71779cbefd9905c8f253dc5c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovementModule
-  speed: 5
+  speed: 0
 --- !u!143 &6773045753530513777
 CharacterController:
   m_ObjectHideFlags: 0
@@ -112492,9 +112448,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa8b8ca87142453fba220f88169580a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackModule
-  attack: 30
-  attackSpeed: 1
-  attackRange: 2.5
+  attack: 0
+  attackSpeed: 0
+  attackRange: 0
 --- !u!114 &6773045753530513779
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -112507,8 +112463,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d85f3389b1de4c62b1f909f6fca48951, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthModule
-  maxHealth: 200
-  health: 200
+  maxHealth: 0
+  health: 0
+--- !u!195 &6773045753530513780
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6248007358410597329}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
 --- !u!4 &6773150984568499004
 Transform:
   m_ObjectHideFlags: 0
@@ -113098,8 +113076,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d85f3389b1de4c62b1f909f6fca48951, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthModule
-  maxHealth: 1000
-  health: 1000
+  maxHealth: 0
+  health: 0
 --- !u!1 &6820379592442293428
 GameObject:
   m_ObjectHideFlags: 0
