@@ -8,16 +8,16 @@ public class ResourceDisplay : MonoBehaviour, IPointerEnterHandler, IPointerExit
     public GameManager.Resource resourceType;
 
     [Header("UI References")]
-    public TextMeshProUGUI valueText;
+    public TMP_Text valueText;
     public GameObject tooltipPanel;
-    public TextMeshProUGUI tooltipText;
+    public TMP_Text tooltipText;
     
     
 
     // event functions
     void Start()
     {
-        if (tooltipPanel != null) { tooltipPanel.SetActive(false); }
+        if (tooltipPanel) { tooltipPanel.SetActive(false); }
     }
 
     void Update()
@@ -31,7 +31,7 @@ public class ResourceDisplay : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (tooltipPanel != null && GameManager.Instance != null)
+        if (tooltipPanel && GameManager.Instance)
         {
             tooltipText.text = GameManager.Instance.GetResourceDetails(resourceType);
             tooltipPanel.SetActive(true);
@@ -40,7 +40,7 @@ public class ResourceDisplay : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (tooltipPanel != null)
+        if (tooltipPanel)
             tooltipPanel.SetActive(false);
     }
 

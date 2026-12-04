@@ -259,9 +259,9 @@
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "2D Vector",
-                    "id": "059e55db-b8af-4c1d-9482-2705512aa887",
-                    "path": "2DVector",
+                    "name": "KeyboardRotate",
+                    "id": "e4f16474-0f5b-4c4e-8917-05892e738c53",
+                    "path": "1DAxis",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -270,9 +270,9 @@
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "up",
-                    "id": "a6bd82f7-ab1f-4804-a2e3-a348b7c49980",
-                    "path": "<Keyboard>/upArrow",
+                    "name": "Negative",
+                    "id": "8fa544d6-4105-470d-a1b4-45845603be37",
+                    "path": "<Keyboard>/q",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -281,31 +281,9 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "down",
-                    "id": "55b9f6d5-0888-4244-902f-2e5fdd02941b",
-                    "path": "<Keyboard>/downArrow",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Look",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "left",
-                    "id": "cc0d42aa-2143-4f34-8489-002895fa8634",
-                    "path": "<Keyboard>/leftArrow",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Look",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "right",
-                    "id": "bae4af40-1d6b-4f27-8ad9-4579d3e7a087",
-                    "path": "<Keyboard>/rightArrow",
+                    "name": "Positive",
+                    "id": "d92e414e-62bf-4012-9197-c1de7d85b62a",
+                    "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
