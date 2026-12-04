@@ -5,10 +5,10 @@ using TMPro;
 public class MultiSelectPanel : MonoBehaviour
 {
     [Header("GUI Elements")]
-    public GameObject panelContent;
-    public TMP_Text headerText;
-    public Transform gridContainer;
-    public UnitPortrait portraitPrefab;
+    [SerializeField] private GameObject panelContent;
+    [SerializeField] private TMP_Text headerText;
+    [SerializeField] private Transform gridContainer;
+    [SerializeField] private UnitPortrait portraitPrefab;
 
     // event functions
     void Start()

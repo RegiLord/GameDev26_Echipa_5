@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class FixedCamera : MonoBehaviour
@@ -67,11 +68,11 @@ public class FixedCamera : MonoBehaviour
     {
         Vector2 lookInput = _lookAction.ReadValue<Vector2>();
 
-        // rotatie stanga / dreapta (y)
+        // rotatie stanga / dreapta
         if (lookInput.x != 0.0f)
             transform.RotateAround(_focusPoint, Vector3.up, -lookInput.x * horizontalRotationSpeed * Time.deltaTime);
 
-        // rotatie sus / jos (x)
+        // rotatie sus / jos
         if (lookInput.y != 0.0f)
         {
             float clampedPitch = Mathf.Clamp(_currentPitch + lookInput.y * verticalRotationSpeed * Time.deltaTime, minPitchAngle, maxPitchAngle);
@@ -83,6 +84,8 @@ public class FixedCamera : MonoBehaviour
 
     void ZoomCamera()
     {
+        if (EventSystem.current && EventSystem.current.IsPointerOverGameObject()) return;
+        
         float zoomInput = _interactAction.ReadValue<float>();
 
         if (zoomInput != 0.0f)
