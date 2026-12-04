@@ -11,6 +11,8 @@ public class ResourceDisplay : MonoBehaviour, IPointerEnterHandler, IPointerExit
     public TMP_Text valueText;
     public GameObject tooltipPanel;
     public TMP_Text tooltipText;
+
+    private string[] _numberTexts = { "", "K", "M", "B", "T", "Q" };
     
     
 
@@ -31,7 +33,7 @@ public class ResourceDisplay : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (tooltipPanel && GameManager.Instance)
+        if (UIManager.State != UIManager.UIState.Dragging && tooltipPanel && GameManager.Instance)
         {
             tooltipText.text = GameManager.Instance.GetResourceDetails(resourceType);
             tooltipPanel.SetActive(true);
@@ -40,13 +42,20 @@ public class ResourceDisplay : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (tooltipPanel)
-            tooltipPanel.SetActive(false);
+        if (tooltipPanel) tooltipPanel.SetActive(false);
     }
 
     private string FormatNumber(float num)
     {
-        if (num >= 1000000) return (num / 1000000f).ToString("0.#") + "M";
-        return num.ToString("#,0");
+        ulong cap = 1000, cap_short = 1;
+
+        for (int i = 0; i < _numberTexts.Length; i++)
+        {
+            if (num < cap) return (num / cap_short).ToString("#.00") + _numberTexts[i];
+
+            cap *= 1000;
+            cap_short *= 1000;
+        }
+        return num.ToString("#.00");
     }
 }

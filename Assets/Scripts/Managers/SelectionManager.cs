@@ -58,6 +58,7 @@ public class SelectionManager : MonoBehaviour
             if (!_isDragging && (mousePos - _mouseStartPos).sqrMagnitude > 25)
             {
                 _isDragging = true;
+                UIManager.ChangeState(UIManager.UIState.Dragging);
                 if (selectionBoxObject) selectionBoxObject.SetActive(true);
 
                 Ray ray = mainCamera.ScreenPointToRay(_mouseStartPos);
@@ -85,6 +86,7 @@ public class SelectionManager : MonoBehaviour
             _isDragging = false;
             _dragStartPos = Vector3.zero;
             _dragEndPos = Vector3.zero;
+            UIManager.ChangeState(UIManager.UIState.Default);
             if (selectionBoxObject) selectionBoxObject.SetActive(false);
         }
     }

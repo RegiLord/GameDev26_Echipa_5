@@ -840,6 +840,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8156329780764594095, guid: e15a3ef9e2e6afb3a9aa8b43a949b88a, type: 3}
+      propertyPath: resourceType
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8783988359600260413, guid: e15a3ef9e2e6afb3a9aa8b43a949b88a, type: 3}
       propertyPath: m_Name
       value: FoodDisplay
@@ -4101,6 +4105,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1744984707}
+  - component: {fileID: 1744984708}
   m_Layer: 0
   m_Name: UIManager
   m_TagString: Untagged
@@ -4123,6 +4128,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 804461903}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1744984708
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1744984706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 978bf70e1cac9b49a829b39e9d3e1dc8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIManager
+  resourcePanel: {fileID: 2096716548}
+  singleSelectPanel: {fileID: 1348811902}
+  multiSelectPanel: {fileID: 1949123954}
 --- !u!1 &1758598452
 GameObject:
   m_ObjectHideFlags: 0
@@ -4225,12 +4245,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FixedCamera
   panSpeed: 1
   horizontalRotationSpeed: 175
-  verticalRotationSpeed: 100
-  minPitchAngle: 30
-  maxPitchAngle: 85
   zoomSpeed: 7.5
-  minZoomHeight: 5
-  maxZoomHeight: 100
+  minZoomDistance: 5
+  maxZoomDistance: 100
 --- !u!1001 &1794376390
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4709,6 +4726,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fabd0f8045e27c508cd1bb5d2440786, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  gold: 0
+  goldGeneration: 1.234568e+9
+  food: 0
+  foodGeneration: 1234567.8
 --- !u!1 &2006104338
 GameObject:
   m_ObjectHideFlags: 0

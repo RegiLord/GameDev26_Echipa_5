@@ -9,9 +9,9 @@ public class FixedCamera : MonoBehaviour
 
     [Header("Rotation")]
     public float horizontalRotationSpeed = 175f;
-    public float verticalRotationSpeed = 100f;
-    public float minPitchAngle = 30f;
-    public float maxPitchAngle = 85f;
+    // public float verticalRotationSpeed = 100f;
+    // public float minPitchAngle = 30f;
+    // public float maxPitchAngle = 85f;
 
     [Header("Zoom")]
     public float zoomSpeed = 7.5f;
@@ -23,7 +23,7 @@ public class FixedCamera : MonoBehaviour
     private InputAction _interactAction;
 
     private Vector3 _focusPoint;
-    private float _currentPitch;
+    // private float _currentPitch;
 
     void Start()
     {
@@ -31,7 +31,7 @@ public class FixedCamera : MonoBehaviour
         _lookAction = InputSystem.actions.FindAction("Look");
         _interactAction = InputSystem.actions.FindAction("CameraInteract");
 
-        _currentPitch = transform.eulerAngles.x;
+        //_currentPitch = transform.eulerAngles.x;
         
         // get focus point for raycast
         Plane groundPlane = new Plane(Vector3.up, Vector3.zero);
@@ -41,7 +41,9 @@ public class FixedCamera : MonoBehaviour
     }
 
     void Update()
-    {
+    {// public float verticalRotationSpeed = 100f;
+    // public float minPitchAngle = 30f;
+    
         MoveCamera(); // camera movement pe planul XZ
         RotateCamera(); // roteste camera pe planul Y al punctului (orizontal)
         ZoomCamera(); // zoom forward (X) / backward (Z)

@@ -6,10 +6,10 @@ public class GameManager : MonoBehaviour
 
     public static GameState CurrentState = GameState.Default;
         
-    private float _gold = 0, _goldGeneration = 123.4f;
+    [SerializeField] private float gold = 0, goldGeneration = 1234567890.1f;
     private int _minesNumber = 0;
     
-    private float _food = 0, _foodGeneration = 12.3f;
+    [SerializeField] private float food = 0, foodGeneration = 1234567.8f;
     private int _farmsNumber = 0;
 
     public enum Resource { Gold, Food };
@@ -30,8 +30,8 @@ public class GameManager : MonoBehaviour
 
     void FixedUpdate()
     {
-        _gold += _goldGeneration;
-        _food += _foodGeneration;
+        gold += goldGeneration;
+        food += foodGeneration;
     }
     
     
@@ -41,8 +41,8 @@ public class GameManager : MonoBehaviour
     {
         switch (type)
         {
-            case Resource.Gold: return _gold;
-            case Resource.Food: return _food;
+            case Resource.Gold: return gold;
+            case Resource.Food: return food;
             default: return -1;
         }
     }
@@ -51,8 +51,8 @@ public class GameManager : MonoBehaviour
     {
         switch (type)
         {
-            case Resource.Gold: return $"Sources: {_minesNumber} Gold Mines\nGeneration: +{_goldGeneration} / round";
-            case Resource.Food: return $"Sources: {_farmsNumber} Farms\nGeneration: +{_foodGeneration} / round";
+            case Resource.Gold: return $"Sources: {_minesNumber} Gold Mines\nGeneration: +{goldGeneration} / round";
+            case Resource.Food: return $"Sources: {_farmsNumber} Farms\nGeneration: +{foodGeneration} / round";
             default: return "";
         }
     }
