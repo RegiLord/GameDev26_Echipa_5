@@ -1,17 +1,24 @@
+using TMPro;
 using System;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public class UIManager : MonoBehaviour
 {
     public static UIManager Instance { get; private set; }
 
+    [Header("Panels")]
     [SerializeField] private GameObject resourcePanel;
     [SerializeField] private GameObject singleSelectPanel;
     [SerializeField] private GameObject multiSelectPanel;
+
+    [Header("Tooltips")]
+    [SerializeField] private TMP_Text draggingTooltip;
+    //[SerializeField] private TMP_Text towerPlaceTooltip;
+    
+    
     
     public enum UIState { Null, Default, Dragging, PlacingTower };
-    public static UIState State = UIState.Default, PrevState = UIState.Null;
+    public static UIState State = UIState.Null, PrevState;
 
     public static event Action<UIState, UIState> OnUIStateChanged;
     
@@ -22,11 +29,14 @@ public class UIManager : MonoBehaviour
     {
         if (Instance && Instance != this) Destroy(this);
         else Instance = this;
+        
+        OnUIStateChanged += HandlePanels;
+        
     }
 
     void Start()
     {
-        OnUIStateChanged += HandlePanels;
+        ChangeState(UIState.Default);
     }
 
     void Update()
@@ -54,18 +64,60 @@ public class UIManager : MonoBehaviour
     {
         if (newState != oldState)
         {
-            if (newState == UIState.Dragging)
+            // on switching to a state
+            switch (newState)
             {
-                resourcePanel.SetActive(false);
-                singleSelectPanel.SetActive(false);
-                multiSelectPanel.SetActive(false);
+                case UIState.Default:
+                {
+                    resourcePanel.SetActive(true);
+                    singleSelectPanel.SetActive(true);
+                    multiSelectPanel.SetActive(true);
+                    
+                    draggingTooltip.gameObject.SetActive(false);
+                    break;
+                }
+                
+                case UIState.Dragging:
+                {
+                    draggingTooltip.gameObject.SetActive(true);
+                    break;
+                }
             }
-            if (oldState == UIState.Dragging)
+            
+            // disable stuff
+            switch (oldState)
             {
-                resourcePanel.SetActive(true);
-                singleSelectPanel.SetActive(true);
-                multiSelectPanel.SetActive(true);
+                case UIState.Default:
+                {
+                    resourcePanel.SetActive(false);
+                    singleSelectPanel.SetActive(false);
+                    multiSelectPanel.SetActive(false);
+                    break;
+                }
+
+                case UIState.Dragging:
+                {
+                    draggingTooltip.gameObject.SetActive(false);
+                    break;
+                }
             }
+            
+            // if (newState == UIState.Dragging)
+            // {
+            //     resourcePanel.SetActive(false);
+            //     singleSelectPanel.SetActive(false);
+            //     multiSelectPanel.SetActive(false);
+            //     
+            //     draggingTooltip.gameObject.SetActive(true);
+            // }
+            // else if (oldState == UIState.Dragging)
+            // {
+            //     resourcePanel.SetActive(true);
+            //     singleSelectPanel.SetActive(true);
+            //     multiSelectPanel.SetActive(true);
+            //
+            //     draggingTooltip.gameObject.SetActive(false);
+            // }
         }
     }
 }
