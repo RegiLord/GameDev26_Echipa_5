@@ -362,11 +362,12 @@ GameObject:
   - component: {fileID: 2576806489269240647}
   - component: {fileID: 2045942501919405652}
   - component: {fileID: 3426455205132387031}
-  - component: {fileID: 7333934771029287211}
   - component: {fileID: 534789491286060277}
   - component: {fileID: 2763315456427570781}
   - component: {fileID: 1019127306724081623}
   - component: {fileID: 2748177848136151926}
+  - component: {fileID: 6590921038059695510}
+  - component: {fileID: 5033359398399268601}
   m_Layer: 0
   m_Name: GoblinEnemy
   m_TagString: Untagged
@@ -425,8 +426,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d85f3389b1de4c62b1f909f6fca48951, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthModule
-  maxHealth: 100
-  health: 100
 --- !u!114 &3426455205132387031
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -439,34 +438,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa8b8ca87142453fba220f88169580a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackModule
-  attack: 10
-  attackSpeed: 1
-  attackRange: 2.5
---- !u!143 &7333934771029287211
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5983314543746905616}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 1.4
-  m_Radius: 0.3
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0.09, y: 0.56, z: 0}
 --- !u!114 &534789491286060277
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -479,7 +450,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf4609e71779cbefd9905c8f253dc5c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovementModule
-  speed: 5
 --- !u!114 &2763315456427570781
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -507,6 +477,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f896c1635c4b79c3a944c605e45a11cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
+  unitStats: {fileID: 11400000, guid: 247ba64115889457b96e5967ed8a1543, type: 2}
   debugMode: 0
 --- !u!114 &2748177848136151926
 MonoBehaviour:
@@ -521,6 +492,51 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicAnimationController
   animator: {fileID: 2576806489269240647}
+--- !u!195 &6590921038059695510
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5983314543746905616}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.29
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 1.21
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
+--- !u!136 &5033359398399268601
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5983314543746905616}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.3
+  m_Height: 1.28
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.68, z: 0}
 --- !u!1 &5990849450118183093
 GameObject:
   m_ObjectHideFlags: 0

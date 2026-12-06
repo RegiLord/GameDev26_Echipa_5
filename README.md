@@ -5,7 +5,8 @@ o să ai turnuri, ziduri, trap-uri + eroi și units pe care le poți coordona
 
 # Prototip (Stagiu actual)
 
-Stagiul actual al prototipuli se află pe branch-uri separate, pe care dezvoltăm feature-uri separate
+Stagiul actual al prototipuli se afla pe branchul principal, pe branchurile separate dezvoltam / imbunatatim feature-urile existente.
+Momentan ca feature-uri principale avem:
 
 1. Unit_Towers
     
@@ -55,7 +56,7 @@ Stagiul actual al prototipuli se află pe branch-uri separate, pe care dezvoltă
     
     - Singurul lucru relevant pe acest branch este TowerPlacer script-ul care va fi mutat în proiectul principal
 
-
+Pe alte branch-uri avem si rezolvari la unele probleme care apar in branch-ul principal cum ar fi unit-uri zburatoare, tower placer care nu merge, wave spawning-ul etc..
 ## Atlassian
 [Link](https://infinitefantasy.atlassian.net/jira/software/projects/SCRUM/boards/1?filter=&groupBy=none&atlOrigin=eyJpIjoiYTA4YmY2YTliNjdhNDc1ZmExN2JkNTU0ZmI0Y2QzMTYiLCJwIjoiaiJ9) (S-ar putea sa nu fie accesabil)
 <img src="images/jiro.png">
