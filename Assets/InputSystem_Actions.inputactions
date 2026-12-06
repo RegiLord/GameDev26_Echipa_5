@@ -145,6 +145,26 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "UI_Activate_Placement",
+                    "type": "Button",
+                    "id": "42bf9296-1acf-465c-b5ea-5ea4b9104e2f",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "UI_Activate_TowerSelector",
+                    "type": "Button",
+                    "id": "abfdf8e7-acbb-4b7e-b34c-aab053b7980e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -543,6 +563,28 @@
                     "action": "CameraInteract",
                     "isComposite": false,
                     "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "e8520b8a-8559-4757-bb3f-195e0126e664",
+                    "path": "<Keyboard>/p",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "UI_Activate_Placement",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "de6ecd75-553d-48a4-a8ab-33c405140cf9",
+                    "path": "<Keyboard>/tab",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "UI_Activate_TowerSelector",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },

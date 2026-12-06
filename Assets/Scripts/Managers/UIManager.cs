@@ -1,26 +1,27 @@
 using TMPro;
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class UIManager : MonoBehaviour
 {
     public static UIManager Instance { get; private set; }
 
     [Header("Panels")]
-    [SerializeField] private GameObject resourcePanel;
-    [SerializeField] private GameObject singleSelectPanel;
-    [SerializeField] private GameObject multiSelectPanel;
+    [SerializeField] private GameObject resourcePanel;     // states: all except MultiSelect
+    [SerializeField] private GameObject singleSelectPanel; // states: all ig?
+    [SerializeField] private GameObject multiSelectPanel;  // states: MultiSelect
 
     [Header("Tooltips")]
-    [SerializeField] private TMP_Text draggingTooltip;
-    //[SerializeField] private TMP_Text towerPlaceTooltip;
+    [SerializeField] private TMP_Text draggingTooltip;     // states: MultiSelect
+    [SerializeField] private TMP_Text towerPlaceTooltip;   // states: TowerPlace(...)
     
-    
-    
-    public enum UIState { Null, Default, Dragging, PlacingTower };
+    public enum UIState { Null, Default, MultiSelect, TowerPlaceNone, TowerPlaceStore, TowerPlaceTowerSelected };
     public static UIState State = UIState.Null, PrevState;
 
     public static event Action<UIState, UIState> OnUIStateChanged;
+
+    private InputAction _activateTowerPlacement, _activateTowerStore; 
     
     
     
@@ -31,17 +32,20 @@ public class UIManager : MonoBehaviour
         else Instance = this;
         
         OnUIStateChanged += HandlePanels;
-        
     }
 
     void Start()
     {
+        // set ui state to default and set show / hide of ui components
         ChangeState(UIState.Default);
+
+        _activateTowerPlacement = InputSystem.actions.FindAction("UI_Activate_Placement");
+        _activateTowerStore = InputSystem.actions.FindAction("UI_Activate_TowerSelector");
     }
 
     void Update()
     {
-        
+        CheckUIUpdates();
     }
 
     private void OnDestroy()
@@ -50,6 +54,7 @@ public class UIManager : MonoBehaviour
     }
 
 
+    
     // regular functions
     public static void ChangeState(UIState newState)
     {
@@ -57,9 +62,30 @@ public class UIManager : MonoBehaviour
         State = newState;
         OnUIStateChanged?.Invoke(PrevState, State);
     }
-    
+
+    private void CheckUIUpdates()
+    {
+        bool placeTowersKey = _activateTowerPlacement.ReadValue<bool>();
+        bool towerStoreKey = _activateTowerStore.ReadValue<bool>();
+
+        // enter / leave tower placement mode
+        if (placeTowersKey)
+        {
+            if (State == UIState.Default)
+            {
+                ChangeState(UIState.TowerPlaceNone);
+            }
+            else if (State is UIState.TowerPlaceNone or UIState.TowerPlaceStore or UIState.TowerPlaceTowerSelected)
+            {
+                ChangeState(UIState.Default);
+            }
+        }
+        
+        // 
+    }
     
 
+    // event handlers
     private void HandlePanels(UIState oldState, UIState newState)
     {
         if (newState != oldState)
@@ -77,47 +103,43 @@ public class UIManager : MonoBehaviour
                     break;
                 }
                 
-                case UIState.Dragging:
+                case UIState.MultiSelect:
                 {
                     draggingTooltip.gameObject.SetActive(true);
                     break;
                 }
+
+                case UIState.TowerPlaceNone:
+                {
+                    towerPlaceTooltip.gameObject.SetActive(true);
+                    break;
+                }
             }
             
-            // disable stuff
+            // disable stuff from previous UIs
             switch (oldState)
             {
                 case UIState.Default:
                 {
-                    resourcePanel.SetActive(false);
+                    if (newState == UIState.MultiSelect) resourcePanel.SetActive(false);
+
                     singleSelectPanel.SetActive(false);
                     multiSelectPanel.SetActive(false);
                     break;
                 }
 
-                case UIState.Dragging:
+                case UIState.MultiSelect:
                 {
                     draggingTooltip.gameObject.SetActive(false);
                     break;
                 }
+                
+                case UIState.TowerPlaceNone:
+                {
+                    towerPlaceTooltip.gameObject.SetActive(false);
+                    break;
+                }
             }
-            
-            // if (newState == UIState.Dragging)
-            // {
-            //     resourcePanel.SetActive(false);
-            //     singleSelectPanel.SetActive(false);
-            //     multiSelectPanel.SetActive(false);
-            //     
-            //     draggingTooltip.gameObject.SetActive(true);
-            // }
-            // else if (oldState == UIState.Dragging)
-            // {
-            //     resourcePanel.SetActive(true);
-            //     singleSelectPanel.SetActive(true);
-            //     multiSelectPanel.SetActive(true);
-            //
-            //     draggingTooltip.gameObject.SetActive(false);
-            // }
         }
     }
 }

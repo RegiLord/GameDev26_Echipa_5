@@ -48,7 +48,7 @@ public class SelectionManager : MonoBehaviour
     {
         Vector2 mousePos = Mouse.current.position.ReadValue();
 
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (Mouse.current.leftButton.wasPressedThisFrame && UIManager.State is UIManager.UIState.Default)
         {
             _isMouseDown = true;
             _mouseStartPos = mousePos;
@@ -58,7 +58,7 @@ public class SelectionManager : MonoBehaviour
             if (!_isDragging && (mousePos - _mouseStartPos).sqrMagnitude > 25)
             {
                 _isDragging = true;
-                UIManager.ChangeState(UIManager.UIState.Dragging);
+                UIManager.ChangeState(UIManager.UIState.MultiSelect);
                 if (selectionBoxObject) selectionBoxObject.SetActive(true);
 
                 Ray ray = mainCamera.ScreenPointToRay(_mouseStartPos);

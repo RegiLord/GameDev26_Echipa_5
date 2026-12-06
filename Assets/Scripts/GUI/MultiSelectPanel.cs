@@ -8,8 +8,10 @@ public class MultiSelectPanel : MonoBehaviour
     [SerializeField] private GameObject panelContent;
     [SerializeField] private TMP_Text headerText;
     [SerializeField] private Transform gridContainer;
-    [SerializeField] private UnitPortrait portraitPrefab;
+    [SerializeField] private UnitPortrait iconPrefab;
 
+    
+    
     // event functions
     void Start()
     {
@@ -43,7 +45,7 @@ public class MultiSelectPanel : MonoBehaviour
 
         foreach (UnitData unit in selected)
         {
-            UnitPortrait slot = Instantiate(portraitPrefab, gridContainer);
+            UnitPortrait slot = Instantiate(iconPrefab, gridContainer);
             slot.Init(unit);
         }
     }
