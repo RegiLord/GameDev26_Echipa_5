@@ -3,9 +3,11 @@ using UnityEngine;
 
 public class UnitData : MonoBehaviour
 {
+    [SerializeField] private StatsManager unitStats;
     // More of a data container than a component -> might change at some moment ( for example when a unit is created a unit data is created
     public bool debugMode = false;
     
+    public StatsManager UnitStats => unitStats;
     public Collider Collider { get; private set; }
     public HealthModule HealthModule { get; private set; }
     public AttackModule AttackModule { get; private set; }
