@@ -9,7 +9,7 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private float firstWaveDelay = 3f;      // cat asteapta pana la primul wave
     [SerializeField] private float timeBetweenWaves = 10f;   // pauza dintre wave-uri
     [SerializeField] private bool autoStartNextWave = true;  // false = wave-ul urmator porneste doar prin StartNextWave() (ex. buton)
-
+    [SerializeField] private int startWave = 1;   
     private int currentWave = 0;
     private bool waveActive = false;
     private int aliveEnemies = 0;
@@ -36,10 +36,10 @@ public class WaveManager : MonoBehaviour
 
     void Start()
     {
+        currentWave = Mathf.Max(1, startWave) - 1;
         pendingWave = StartCoroutine(StartWaveAfterDelay(firstWaveDelay));
     }
-
-    // Public/privat 
+    
     public void StartNextWave()
     {
         if (waveActive)
@@ -56,15 +56,8 @@ public class WaveManager : MonoBehaviour
         aliveEnemies = 0;
 
         //Debug.Log("Wave " + currentWave + " started");
-        // Spawner-ul spawneaza in interiorul acestui apel si inregistreaza inamicii
+        // Spawneru spawneaza in interiorul acestui apel si inregistreaza inamicii
         WaveStarted?.Invoke(currentWave);
-
-        // Daca nu s-a inregistrat niciun inamic, terminam wave-ul ca sa nu ramana jocul blocat
-        // if (aliveEnemies == 0)
-        // {
-        //     Debug.LogWarning("Wave " + currentWave + " nu are inamici inregistrati (lipseste HealthModule pe prefab?)");
-        //     EndWave();
-        // }
     }
 
     // Apelat de WaveSpawner pentru fiecare inamic spawnat

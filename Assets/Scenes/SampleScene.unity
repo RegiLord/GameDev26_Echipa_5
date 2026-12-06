@@ -384,15 +384,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveSpawner
   WaveGold: 50
-  CostPerUnit: 5
-  GoldIncreasePerWave: 0
+  GoldIncreasePerWave: 20
   EnemyPrefab: {fileID: 8694658627514380880, guid: 6e263a08b4b6809da9201a19ee42b84d, type: 3}
   unitsPerGroup: 5
   EnemyPrefabs:
   - enemy: {fileID: 8694658627514380880, guid: 6e263a08b4b6809da9201a19ee42b84d, type: 3}
     cost: 5
+    UnlockWave: 0
+    BaseWeight: 5
+    WeightPerWave: 0
   - enemy: {fileID: 5983314543746905616, guid: 3b40d281e103aa1b2ada71c535a43204, type: 3}
     cost: 5
+    UnlockWave: 0
+    BaseWeight: 3
+    WeightPerWave: 2
   SpawnPoints:
   - {fileID: 6658127287926804906}
   - {fileID: 8045608035915057167}
@@ -2957,6 +2962,7 @@ MonoBehaviour:
   firstWaveDelay: 3
   timeBetweenWaves: 3
   autoStartNextWave: 1
+  startWave: 10
 --- !u!4 &2468613796209624
 Transform:
   m_ObjectHideFlags: 0
