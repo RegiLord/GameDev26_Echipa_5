@@ -1,7 +1,6 @@
-using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.EventSystems;
 using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class ResourceDisplay : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
@@ -9,21 +8,23 @@ public class ResourceDisplay : MonoBehaviour, IPointerEnterHandler, IPointerExit
     public GameManager.Resource resourceType;
 
     [Header("UI References")]
-    public TextMeshProUGUI valueText;
+    public TMP_Text valueText;
     public GameObject tooltipPanel;
-    public TextMeshProUGUI tooltipText;
+    public TMP_Text tooltipText;
+
+    private readonly string[] _numberTexts = { "", "K", "M", "B", "T", "Q" };
     
     
 
     // event functions
     void Start()
     {
-        if (tooltipPanel != null) { tooltipPanel.SetActive(false); }
+        if (tooltipPanel) { tooltipPanel.SetActive(false); }
     }
 
     void Update()
     {
-        if (GameManager.Instance != null)
+        if (GameManager.Instance)
         {
             float amount = GameManager.Instance.GetResourceValue(resourceType);
             valueText.text = FormatNumber(amount);
@@ -32,7 +33,7 @@ public class ResourceDisplay : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (tooltipPanel != null && GameManager.Instance != null)
+        if (UIManager.State != UIManager.UIState.MultiSelect && tooltipPanel && GameManager.Instance)
         {
             tooltipText.text = GameManager.Instance.GetResourceDetails(resourceType);
             tooltipPanel.SetActive(true);
@@ -41,13 +42,20 @@ public class ResourceDisplay : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (tooltipPanel != null)
-            tooltipPanel.SetActive(false);
+        if (tooltipPanel) tooltipPanel.SetActive(false);
     }
 
     private string FormatNumber(float num)
     {
-        if (num >= 1000000) return (num / 1000000f).ToString("0.#") + "M";
-        return num.ToString("#,0");
+        ulong cap = 1000, shortCap = 1;
+
+        for (int i = 0; i < _numberTexts.Length; i++)
+        {
+            if (num < cap) return (num / shortCap).ToString("#.00") + _numberTexts[i];
+
+            cap *= 1000;
+            shortCap *= 1000;
+        }
+        return num.ToString("#.00");
     }
 }

@@ -52,7 +52,7 @@
                     "id": "852140f2-7766-474d-8707-702459ba45f3",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "",
+                    "interactions": "Hold",
                     "initialStateCheck": false,
                     "priority": 0
                 },
@@ -90,7 +90,7 @@
                     "name": "Next",
                     "type": "Button",
                     "id": "b7230bb6-fc9b-4f52-8b25-f5e19cb2c2ba",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false,
@@ -140,6 +140,26 @@
                     "name": "Reject",
                     "type": "Button",
                     "id": "3ca96d89-2845-456d-a262-b83366163829",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "UI_Activate_Placement",
+                    "type": "Button",
+                    "id": "42bf9296-1acf-465c-b5ea-5ea4b9104e2f",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "UI_Activate_TowerSelector",
+                    "type": "Button",
+                    "id": "abfdf8e7-acbb-4b7e-b34c-aab053b7980e",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -259,9 +279,9 @@
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "2D Vector",
-                    "id": "059e55db-b8af-4c1d-9482-2705512aa887",
-                    "path": "2DVector",
+                    "name": "KeyboardRotate",
+                    "id": "e4f16474-0f5b-4c4e-8917-05892e738c53",
+                    "path": "1DAxis",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -270,9 +290,9 @@
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "up",
-                    "id": "a6bd82f7-ab1f-4804-a2e3-a348b7c49980",
-                    "path": "<Keyboard>/upArrow",
+                    "name": "Negative",
+                    "id": "8fa544d6-4105-470d-a1b4-45845603be37",
+                    "path": "<Keyboard>/q",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -281,31 +301,9 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "down",
-                    "id": "55b9f6d5-0888-4244-902f-2e5fdd02941b",
-                    "path": "<Keyboard>/downArrow",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Look",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "left",
-                    "id": "cc0d42aa-2143-4f34-8489-002895fa8634",
-                    "path": "<Keyboard>/leftArrow",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Look",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "right",
-                    "id": "bae4af40-1d6b-4f27-8ad9-4579d3e7a087",
-                    "path": "<Keyboard>/rightArrow",
+                    "name": "Positive",
+                    "id": "d92e414e-62bf-4012-9197-c1de7d85b62a",
+                    "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -547,7 +545,7 @@
                 {
                     "name": "Negative",
                     "id": "8090dd40-1998-4395-973e-33050279076e",
-                    "path": "<Keyboard>/z",
+                    "path": "<Mouse>/scroll/down",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -558,7 +556,7 @@
                 {
                     "name": "Positive",
                     "id": "b39303c7-f3c3-4b3e-9f81-9aaaab101862",
-                    "path": "<Keyboard>/x",
+                    "path": "<Mouse>/scroll/up",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -568,45 +566,23 @@
                 },
                 {
                     "name": "",
-                    "id": "590364fe-e157-4304-9d67-04dbd9ef73dc",
-                    "path": "<Keyboard>/r",
+                    "id": "e8520b8a-8559-4757-bb3f-195e0126e664",
+                    "path": "<Keyboard>/p",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
-                    "action": "Rotate",
+                    "action": "UI_Activate_Placement",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "a7bb1e12-c07c-4e1a-9b85-0aecf8718310",
-                    "path": "<Gamepad>/rightShoulder",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Gamepad",
-                    "action": "Rotate",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "347d9357-e0d6-4b78-a259-4482129c1e82",
-                    "path": "<Keyboard>/q",
+                    "id": "de6ecd75-553d-48a4-a8ab-33c405140cf9",
+                    "path": "<Keyboard>/tab",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
-                    "action": "Reject",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "2173b88f-7637-496e-8ccc-cc610060f241",
-                    "path": "<Gamepad>/leftShoulder",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard&Mouse",
-                    "action": "Reject",
+                    "action": "UI_Activate_TowerSelector",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
