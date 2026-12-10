@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 using Utilities;
 
 [Serializable]
@@ -9,14 +10,16 @@ public struct StatData
 {
     public Stat StatType;
     public float StatValue;
+    public Sprite StatIcon;
 }
 
 [CreateAssetMenu(fileName = "StatsManager", menuName = "Scriptable Objects/StatsManager")]
 public class StatsManager : ScriptableObject
 {
-    [SerializeField] private string name = "";
-    public List<StatData> Stats = new List<StatData>();
+    [SerializeField] private string unitName = "";
+    [SerializeField] private Sprite unitIcon;
 
+    public List<StatData> Stats = new List<StatData>();
     private Dictionary<Stat, float> statDict = new Dictionary<Stat, float>();
 
     void OnEnable()
@@ -52,4 +55,6 @@ public class StatsManager : ScriptableObject
         return 0f;
     }
 
+    public string UnitName => unitName;
+    public Sprite UnitIcon => unitIcon;
 }

@@ -11,6 +11,7 @@ public class TowerPortrait : MonoBehaviour
     public void Init(UnitData unit)
     {
         _unit = unit;
+        towerIcon.sprite = unit.UnitStats.UnitIcon;
     }
 
     // void Update()

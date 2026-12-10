@@ -11,7 +11,7 @@ public class UnitPortrait : MonoBehaviour
     public void Init(UnitData unit)
     {
         _unit = unit;
-        Debug.Log($"{_unit.name} -> {_unit.HealthModule.Health} / {_unit.HealthModule.MaxHealth} HP");
+        unitIcon.sprite = unit.UnitStats.UnitIcon;
         UpdateHp();
     }
 

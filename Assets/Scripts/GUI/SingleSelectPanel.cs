@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine.UI;
+using Utilities;
 
 public class SingleSelectPanel : MonoBehaviour
 {
@@ -48,11 +49,30 @@ public class SingleSelectPanel : MonoBehaviour
         
         if (panelContent) panelContent.SetActive(true);
 
-        unitName.text = "hi";
-        for (int i = 0; i < statIcons.Count; i++)
+        UnitData unit = selected[0]; 
+        unitName.text = unit.UnitStats.UnitName;
+        unitIcon.sprite = unit.UnitStats.UnitIcon;
+        
+        foreach (StatData s in unit.UnitStats.Stats)
         {
             UnitStatBlock block = Instantiate(statBlockPrefab, statPanel);
-            block.Init(selected[0], statIcons[i], statTexts[i]);
+
+            string statText = s.StatType switch
+            {
+                Stat.MaxHealth   => $"{unit.HealthModule.Health} / {s.StatValue} HP",
+                Stat.Attack      => $"{s.StatValue}",
+                Stat.AttackSpeed => $"{s.StatValue} / s",
+                Stat.AttackRange => $"{s.StatValue} units",
+                Stat.MoveSpeed   => $"{s.StatValue} / s",
+                _ => ""
+            };
+            
+            block.Init(unit, s.StatIcon, statText);
         }
+        // for (int i = 0; i < statIcons.Count; i++)
+        // {
+        //     UnitStatBlock block = Instantiate(statBlockPrefab, statPanel);
+        //     block.Init(selected[0], statIcons[i], statTexts[i]);
+        // }
     }
 }
