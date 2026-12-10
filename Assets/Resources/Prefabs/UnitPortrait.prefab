@@ -89,7 +89,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b55015ed6666b8df86dce3107b49bbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitPortrait
-  portraitImage: {fileID: 6439966055592941505}
+  unitIcon: {fileID: 6439966055592941505}
   healthbarBackground: {fileID: 288830252571358976}
   healthbarRect: {fileID: 3094808378498895961}
 --- !u!1 &5516454467655489669

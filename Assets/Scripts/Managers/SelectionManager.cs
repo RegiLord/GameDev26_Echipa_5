@@ -46,48 +46,51 @@ public class SelectionManager : MonoBehaviour
 
     void Update()
     {
-        Vector2 mousePos = Mouse.current.position.ReadValue();
+        if (UIManager.State is UIManager.UIState.Default or UIManager.UIState.MultiSelect)
+        {
+            Vector2 mousePos = Mouse.current.position.ReadValue();
 
-        if (Mouse.current.leftButton.wasPressedThisFrame && UIManager.State is UIManager.UIState.Default)
-        {
-            _isMouseDown = true;
-            _mouseStartPos = mousePos;
-        }
-        else if (_isMouseDown)
-        {
-            if (!_isDragging && (mousePos - _mouseStartPos).sqrMagnitude > 25)
+            if (Mouse.current.leftButton.wasPressedThisFrame)
             {
-                _isDragging = true;
-                UIManager.ChangeState(UIManager.UIState.MultiSelect);
-                if (selectionBoxObject) selectionBoxObject.SetActive(true);
-
-                Ray ray = mainCamera.ScreenPointToRay(_mouseStartPos);
-                if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, 1 << _groundLayer))
+                _isMouseDown = true;
+                _mouseStartPos = mousePos;
+            }
+            else if (_isMouseDown)
+            {
+                if (!_isDragging && (mousePos - _mouseStartPos).sqrMagnitude > 25)
                 {
-                    _dragStartPos = hit.point;
-                    _dragEndPos = hit.point;
+                    _isDragging = true;
+                    UIManager.ChangeState(UIManager.UIState.MultiSelect);
+                    if (selectionBoxObject) selectionBoxObject.SetActive(true);
+
+                    Ray ray = mainCamera.ScreenPointToRay(_mouseStartPos);
+                    if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, 1 << _groundLayer))
+                    {
+                        _dragStartPos = hit.point;
+                        _dragEndPos = hit.point;
+                    }
+                }
+                
+                if (_isDragging)
+                {
+                    //_mouseStartPos = mainCamera.WorldToScreenPoint(_dragStartPos);
+                    MultiSelect(mousePos);
                 }
             }
             
-            if (_isDragging)
+            if (Mouse.current.leftButton.wasReleasedThisFrame)
             {
-                //_mouseStartPos = mainCamera.WorldToScreenPoint(_dragStartPos);
-                MultiSelect(mousePos);
+                if (!_isDragging) SingleSelect(mousePos);
+                else AfterSelection?.Invoke(_currentlySelected); // multi-select (for easier selection)
+                
+                // Reset variables
+                _isMouseDown = false;
+                _isDragging = false;
+                _dragStartPos = Vector3.zero;
+                _dragEndPos = Vector3.zero;
+                UIManager.ChangeState(UIManager.UIState.Default);
+                if (selectionBoxObject) selectionBoxObject.SetActive(false);
             }
-        }
-        
-        if (Mouse.current.leftButton.wasReleasedThisFrame)
-        {
-            if (!_isDragging) SingleSelect(mousePos);
-            else AfterSelection?.Invoke(_currentlySelected); // multi-select (for easier selection)
-            
-            // Reset variables
-            _isMouseDown = false;
-            _isDragging = false;
-            _dragStartPos = Vector3.zero;
-            _dragEndPos = Vector3.zero;
-            UIManager.ChangeState(UIManager.UIState.Default);
-            if (selectionBoxObject) selectionBoxObject.SetActive(false);
         }
     }
     

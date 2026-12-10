@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using Unity.VisualScripting;
 
 public class TowerStorePanel : MonoBehaviour
 {
@@ -10,43 +11,48 @@ public class TowerStorePanel : MonoBehaviour
     [SerializeField] private Transform gridContainer;
     [SerializeField] private TowerPortrait iconPrefab;
 
+    [SerializeField] private List<TowerPortrait> towerList;
     
+    [DoNotSerialize] public TowerPortrait SelectedTower = null;
     
     // event functions
+    void Awake()
+    {
+        if (panelContent) panelContent.SetActive(false);
+    }
+
     void Start()
     {
-        SelectionManager.Instance.AfterSelection += AfterSelect;
-        if (panelContent) panelContent.SetActive(false);
+        OpenStore();
     }
 
     void OnDestroy()
     {
-        SelectionManager.Instance.AfterSelection -= AfterSelect;
+        //SelectionManager.Instance.AfterSelection -= AfterSelect;
     }
 
     
     
     // regular functions
-    private void AfterSelect(List<UnitData> selected)
+    private void OpenStore()
     {
-        foreach (Transform child in gridContainer)
-        {
-            Destroy(child.gameObject);
-        }
+        // foreach (Transform child in gridContainer)
+        // {
+        //     Destroy(child.gameObject);
+        // }
+        //
+        // if (selected == null || selected.Count <= 1)
+        // {
+        //     panelContent.SetActive(false);
+        //     return;
+        // }
 
-        if (selected == null || selected.Count <= 1)
-        {
-            panelContent.SetActive(false);
-            return;
-        }
+        if (panelContent) panelContent.SetActive(true);
 
-        panelContent.SetActive(true);
-        if (headerText) headerText.text = $"Selected Units ({selected.Count})";
-
-        foreach (UnitData unit in selected)
-        {
-            TowerPortrait slot = Instantiate(iconPrefab, gridContainer);
-            slot.Init(unit);
-        }
+        // foreach (UnitData unit in selected)
+        // {
+        //     TowerPortrait slot = Instantiate(iconPrefab, gridContainer);
+        //     slot.Init(unit);
+        // }
     }
 }

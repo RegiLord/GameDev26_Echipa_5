@@ -133,9 +133,8 @@ public class TowerPlacer : MonoBehaviour
         }
         else
             newCanPlace = false;
+        
         // Should now check if it is in an acceptable place or not
-        
-        
         UpdateTowerMaterials(newCanPlace);
     }
 

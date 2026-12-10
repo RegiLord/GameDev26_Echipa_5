@@ -8,10 +8,11 @@ public class UIManager : MonoBehaviour
     public static UIManager Instance { get; private set; }
 
     [Header("Panels")]
-    [SerializeField] private GameObject resourcePanel;     // states: all except MultiSelect
-    [SerializeField] private GameObject singleSelectPanel; // states: all ig?
-    [SerializeField] private GameObject multiSelectPanel;  // states: MultiSelect
-
+    [SerializeField] private GameObject resourcePanel;        // states: not MultiSelect
+    [SerializeField] private GameObject singleSelectPanel;    // states: Default
+    [SerializeField] private GameObject multiSelectPanel;     // states: MultiSelect
+    [SerializeField] private TowerStorePanel towerStorePanel; // states: TowerPlaceStore
+    
     [Header("Tooltips")]
     [SerializeField] private TMP_Text draggingTooltip;     // states: MultiSelect
     [SerializeField] private TMP_Text towerPlaceTooltip;   // states: TowerPlace(...)
@@ -65,11 +66,11 @@ public class UIManager : MonoBehaviour
 
     private void CheckUIUpdates()
     {
-        bool placeTowersKey = _activateTowerPlacement.ReadValue<bool>();
-        bool towerStoreKey = _activateTowerStore.ReadValue<bool>();
+        bool pressedPlaceTowers = _activateTowerPlacement.WasPressedThisFrame();
+        bool pressedTowerStore = _activateTowerStore.WasPressedThisFrame();
 
         // enter / leave tower placement mode
-        if (placeTowersKey)
+        if (pressedPlaceTowers)
         {
             if (State == UIState.Default)
             {
@@ -81,7 +82,25 @@ public class UIManager : MonoBehaviour
             }
         }
         
-        // 
+        // enter / leave tower store
+        if (pressedTowerStore)
+        {
+            if (State is UIState.TowerPlaceNone or UIState.TowerPlaceTowerSelected)
+            {
+                ChangeState(UIState.TowerPlaceStore);
+            }
+            else if (State == UIState.TowerPlaceStore)
+            {
+                if (towerStorePanel.SelectedTower is null)
+                {
+                    ChangeState(UIState.TowerPlaceNone);
+                }
+                else
+                {
+                    ChangeState(UIState.TowerPlaceTowerSelected);
+                }
+            }
+        }
     }
     
 
@@ -112,6 +131,21 @@ public class UIManager : MonoBehaviour
                 case UIState.TowerPlaceNone:
                 {
                     towerPlaceTooltip.gameObject.SetActive(true);
+                    towerPlaceTooltip.text = "[TAB] - open / close Tower Store";
+                    break;
+                }
+
+                case UIState.TowerPlaceStore:
+                {
+                    towerStorePanel.gameObject.SetActive(true);
+                    towerPlaceTooltip.gameObject.SetActive(false);
+                    break;
+                }
+
+                case UIState.TowerPlaceTowerSelected:
+                {
+                    towerPlaceTooltip.gameObject.SetActive(true);
+                    towerPlaceTooltip.text = "[TAB] - open / close Tower Store\n[Left Click] - Place Selected Tower\n[Right Click] - Cancel Tower Selection";
                     break;
                 }
             }
@@ -137,6 +171,13 @@ public class UIManager : MonoBehaviour
                 case UIState.TowerPlaceNone:
                 {
                     towerPlaceTooltip.gameObject.SetActive(false);
+                    break;
+                }
+
+                case UIState.TowerPlaceStore:
+                {
+                    towerStorePanel.gameObject.SetActive(false);
+                    if (newState is UIState.TowerPlaceNone or UIState.TowerPlaceTowerSelected) towerPlaceTooltip.gameObject.SetActive(true);
                     break;
                 }
             }
