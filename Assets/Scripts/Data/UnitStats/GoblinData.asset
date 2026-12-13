@@ -12,15 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4def8c6c95a7a43488654bf0491e5ce, type: 3}
   m_Name: GoblinData
   m_EditorClassIdentifier: Assembly-CSharp::TempEnemyDat
-  name: Goblin
+  unitName: Goblin
+  unitIcon: {fileID: 4826535026912717212, guid: 60b9f2ec5bb527042acc67345e0b4d73, type: 3}
   Stats:
-  - StatType: 0
-    StatValue: 100
-  - StatType: 1
-    StatValue: 10
-  - StatType: 2
-    StatValue: 1
-  - StatType: 3
-    StatValue: 1.25
-  - StatType: 4
-    StatValue: 5
+  - statType: 0
+    statValue: 100
+    statIcon: {fileID: 0}
+  - statType: 1
+    statValue: 10
+    statIcon: {fileID: 0}
+  - statType: 2
+    statValue: 1
+    statIcon: {fileID: 0}
+  - statType: 3
+    statValue: 1.25
+    statIcon: {fileID: 0}
+  - statType: 4
+    statValue: 5
+    statIcon: {fileID: 0}

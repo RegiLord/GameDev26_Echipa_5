@@ -10,9 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4def8c6c95a7a43488654bf0491e5ce, type: 3}
-  m_Name: CoreData
+  m_Name: FoodTowerData
   m_EditorClassIdentifier: Assembly-CSharp::StatsManager
-  name: Core
+  unitName: Windmill
+  unitIcon: {fileID: 6747942540274449771, guid: 35e524f5887d1082386babb802c22738, type: 3}
   Stats:
-  - StatType: 0
-    StatValue: 1000
+  - statType: 0
+    statValue: 100
+    statIcon: {fileID: 0}
+  - statType: 7
+    statValue: 200
+    statIcon: {fileID: 0}
+  - statType: 5
+    statValue: 3000
+    statIcon: {fileID: 0}

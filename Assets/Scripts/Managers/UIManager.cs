@@ -11,7 +11,6 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject resourcePanel;        // states: not MultiSelect
     [SerializeField] private GameObject singleSelectPanel;    // states: Default
     [SerializeField] private GameObject multiSelectPanel;     // states: MultiSelect
-    [SerializeField] private TowerStorePanel towerStorePanel; // states: TowerPlaceStore
     
     [Header("Tooltips")]
     [SerializeField] private TMP_Text draggingTooltip;     // states: MultiSelect
@@ -91,7 +90,7 @@ public class UIManager : MonoBehaviour
             }
             else if (State == UIState.TowerPlaceStore)
             {
-                if (towerStorePanel.SelectedTower is null)
+                if (!TowerStoreManager.Instance.SelectedTower)
                 {
                     ChangeState(UIState.TowerPlaceNone);
                 }
@@ -137,7 +136,7 @@ public class UIManager : MonoBehaviour
 
                 case UIState.TowerPlaceStore:
                 {
-                    towerStorePanel.gameObject.SetActive(true);
+                    TowerStoreManager.Instance.OpenStore();
                     towerPlaceTooltip.gameObject.SetActive(false);
                     break;
                 }
@@ -176,7 +175,7 @@ public class UIManager : MonoBehaviour
 
                 case UIState.TowerPlaceStore:
                 {
-                    towerStorePanel.gameObject.SetActive(false);
+                    TowerStoreManager.Instance.CloseStore();
                     if (newState is UIState.TowerPlaceNone or UIState.TowerPlaceTowerSelected) towerPlaceTooltip.gameObject.SetActive(true);
                     break;
                 }

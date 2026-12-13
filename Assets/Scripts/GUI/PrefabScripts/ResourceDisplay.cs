@@ -1,4 +1,5 @@
 using TMPro;
+using Utilities;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -11,8 +12,6 @@ public class ResourceDisplay : MonoBehaviour, IPointerEnterHandler, IPointerExit
     public TMP_Text valueText;
     public GameObject tooltipPanel;
     public TMP_Text tooltipText;
-
-    private readonly string[] _numberTexts = { "", "K", "M", "B", "T", "Q" };
     
     
 
@@ -27,7 +26,7 @@ public class ResourceDisplay : MonoBehaviour, IPointerEnterHandler, IPointerExit
         if (GameManager.Instance)
         {
             float amount = GameManager.Instance.GetResourceValue(resourceType);
-            valueText.text = FormatNumber(amount);
+            valueText.text = UtilFuncs.FormatNumber(amount);
         }
     }
 
@@ -43,19 +42,5 @@ public class ResourceDisplay : MonoBehaviour, IPointerEnterHandler, IPointerExit
     public void OnPointerExit(PointerEventData eventData)
     {
         if (tooltipPanel) tooltipPanel.SetActive(false);
-    }
-
-    private string FormatNumber(float num)
-    {
-        ulong cap = 1000, shortCap = 1;
-
-        for (int i = 0; i < _numberTexts.Length; i++)
-        {
-            if (num < cap) return (num / shortCap).ToString("#.00") + _numberTexts[i];
-
-            cap *= 1000;
-            shortCap *= 1000;
-        }
-        return num.ToString("#.00");
     }
 }

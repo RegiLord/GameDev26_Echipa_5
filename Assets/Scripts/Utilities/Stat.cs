@@ -6,6 +6,9 @@ namespace Utilities
         Attack,
         AttackSpeed, 
         AttackRange,
-        MoveSpeed
+        MoveSpeed,
+        Cost,
+        GoldGeneration,
+        FoodGeneration
     }
 }
