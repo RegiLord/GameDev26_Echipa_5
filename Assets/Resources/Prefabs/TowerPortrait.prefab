@@ -66,7 +66,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1204531506379176158, guid: 0adc9c3cc7ae0898180978f3b0af6034, type: 3}
+  m_Sprite: {fileID: 1521913988108512583, guid: 8f00dfebb87910869894c32c723d91bf, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -88,6 +88,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbed0ddf2b0213e1da988f8c2987f0ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerPortrait
-  portraitImage: {fileID: 6439966055592941505}
-  unitCost: 0
-  unitName: Archer Tower
+  towerPrefab: {fileID: 3979589212123346299, guid: 88730412ff50d73d6bc8e855c32a97d2, type: 3}
+  towerIcon: {fileID: 6439966055592941505}

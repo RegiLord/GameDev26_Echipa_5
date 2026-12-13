@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3dcc136e513a8484abc1ad2f6b695b8d, type: 3}
+  m_Name: StatIconsManager
+  m_EditorClassIdentifier: Assembly-CSharp::StatIconsManager
+  statIcons:
+  - statType: 0
+    statIcon: {fileID: -205270267638800340, guid: aa58da100f2ba61b0a3e8a311c6fa00e, type: 3}
+  - statType: 1
+    statIcon: {fileID: -7397262651319603289, guid: 7ba7c79f5e404685bacd8bd899c20e51, type: 3}
+  - statType: 2
+    statIcon: {fileID: 3796739090212250946, guid: 93a52972704ea846281845b23aacc7de, type: 3}
+  - statType: 3
+    statIcon: {fileID: 5091146171140590353, guid: 71339a6bc3c3e96898886987a56bc5c3, type: 3}
+  - statType: 4
+    statIcon: {fileID: -3527056022417232336, guid: 590a449635d95f9a28f7b7215fb92c2d, type: 3}
+  - statType: 5
+    statIcon: {fileID: -2758455068094552871, guid: 85c167c6f2836b10a97fcd54296d5edd, type: 3}
+  - statType: 6
+    statIcon: {fileID: -7426673878733173730, guid: fc734a3ae591a633889162b48b34c441, type: 3}
+  - statType: 7
+    statIcon: {fileID: -4270050495091246829, guid: 1b414d69cdf4715ffa0e48e840323a8f, type: 3}

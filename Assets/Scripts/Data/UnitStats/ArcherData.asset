@@ -12,5 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4def8c6c95a7a43488654bf0491e5ce, type: 3}
   m_Name: ArcherData
   m_EditorClassIdentifier: Assembly-CSharp::StatsManager
-  name: 
-  Stats: []
+  unitName: Archer
+  unitIcon: {fileID: 1204531506379176158, guid: 0adc9c3cc7ae0898180978f3b0af6034, type: 3}
+  Stats:
+  - statType: 0
+    statValue: 80
+    statIcon: {fileID: 0}
+  - statType: 1
+    statValue: 8
+    statIcon: {fileID: 0}
+  - statType: 2
+    statValue: 0.8
+    statIcon: {fileID: 0}
+  - statType: 3
+    statValue: 7.5
+    statIcon: {fileID: 0}
+  - statType: 4
+    statValue: 5
+    statIcon: {fileID: 0}

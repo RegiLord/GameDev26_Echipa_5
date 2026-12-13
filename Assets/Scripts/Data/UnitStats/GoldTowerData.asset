@@ -10,17 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4def8c6c95a7a43488654bf0491e5ce, type: 3}
-  m_Name: SwordsmanData
+  m_Name: GoldTowerData
   m_EditorClassIdentifier: Assembly-CSharp::StatsManager
-  name: Swordsman
+  unitName: Tavern
+  unitIcon: {fileID: -3320767900091274131, guid: b348d8ed58e90c377b4cb3d7f93bc5de, type: 3}
   Stats:
-  - StatType: 0
-    StatValue: 100
-  - StatType: 1
-    StatValue: 10
-  - StatType: 2
-    StatValue: 1
-  - StatType: 3
-    StatValue: 1.25
-  - StatType: 4
-    StatValue: 5
+  - statType: 0
+    statValue: 100
+    statIcon: {fileID: 0}
+  - statType: 6
+    statValue: 3000
+    statIcon: {fileID: 0}
+  - statType: 5
+    statValue: 3000
+    statIcon: {fileID: 0}

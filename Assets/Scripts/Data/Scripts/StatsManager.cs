@@ -8,9 +8,9 @@ using Utilities;
 [Serializable]
 public struct StatData
 {
-    public Stat StatType;
-    public float StatValue;
-    public Sprite StatIcon;
+    public Stat statType;
+    public float statValue;
+    public Sprite statIcon;
 }
 
 [CreateAssetMenu(fileName = "StatsManager", menuName = "Scriptable Objects/StatsManager")]
@@ -22,24 +22,17 @@ public class StatsManager : ScriptableObject
     public List<StatData> Stats = new List<StatData>();
     private Dictionary<Stat, float> statDict = new Dictionary<Stat, float>();
 
-    void OnEnable()
-    {
-        buildDictionary();
-    }
-    
-    void OnValidate()
-    {
-        buildDictionary();
-    }
+    void OnEnable() => BuildDictionary();
+    void OnValidate() => BuildDictionary();
 
-    private void buildDictionary()
+    private void BuildDictionary()
     {
         statDict.Clear();
         foreach (var stat in Stats)
         {
-            if (!statDict.ContainsKey(stat.StatType))
+            if (!statDict.ContainsKey(stat.statType))
             {
-                statDict.Add(stat.StatType, stat.StatValue);
+                statDict.Add(stat.statType, stat.statValue);
             }
         }
     }

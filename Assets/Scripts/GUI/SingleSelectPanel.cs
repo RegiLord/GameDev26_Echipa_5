@@ -13,9 +13,6 @@ public class SingleSelectPanel : MonoBehaviour
     [SerializeField] private TMP_Text unitCost;
     [SerializeField] private Transform statPanel;
     [SerializeField] private UnitStatBlock statBlockPrefab;
-    [SerializeField] private List<Sprite> statIcons;
-    [SerializeField] private List<string> statTexts;
-    
     
         
     
@@ -55,24 +52,27 @@ public class SingleSelectPanel : MonoBehaviour
         
         foreach (StatData s in unit.UnitStats.Stats)
         {
-            UnitStatBlock block = Instantiate(statBlockPrefab, statPanel);
-
-            string statText = s.StatType switch
+            if (s.statType == Stat.Cost) unitCost.text = UtilFuncs.FormatNumber(s.statValue);
+            else
             {
-                Stat.MaxHealth   => $"{unit.HealthModule.Health} / {s.StatValue} HP",
-                Stat.Attack      => $"{s.StatValue}",
-                Stat.AttackSpeed => $"{s.StatValue} / s",
-                Stat.AttackRange => $"{s.StatValue} units",
-                Stat.MoveSpeed   => $"{s.StatValue} / s",
-                _ => ""
-            };
-            
-            block.Init(unit, s.StatIcon, statText);
+                UnitStatBlock block = Instantiate(statBlockPrefab, statPanel);
+
+                string statText = s.statType switch
+                {
+                    Stat.MaxHealth      => $"{unit.HealthModule.Health} / {s.statValue} HP",
+                    Stat.Attack         => $"{s.statValue}",
+                    Stat.AttackSpeed    => $"{s.statValue} / s",
+                    Stat.AttackRange    => $"{s.statValue} units",
+                    Stat.MoveSpeed      => $"{s.statValue} / s",
+                    Stat.GoldGeneration => $"{UtilFuncs.FormatNumber(s.statValue)} / round",
+                    Stat.FoodGeneration => $"{UtilFuncs.FormatNumber(s.statValue)} / round",
+                    _ => ""
+                };
+                
+                Sprite statIcon = StatIconsManager.GetIcon(s.statType); // s.statIcon ? s.statIcon : 
+                
+                block.Init(unit, statIcon, statText);
+            }            
         }
-        // for (int i = 0; i < statIcons.Count; i++)
-        // {
-        //     UnitStatBlock block = Instantiate(statBlockPrefab, statPanel);
-        //     block.Init(selected[0], statIcons[i], statTexts[i]);
-        // }
     }
 }
