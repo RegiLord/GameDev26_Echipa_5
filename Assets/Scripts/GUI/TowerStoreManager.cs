@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI; // [ADDED] for hoverCursor Image and GridLayoutGroup
 using Utilities; // [ADDED] for UtilFuncs.FormatNumber
 using System.Collections.Generic;
+using UnityEngine.InputSystem;
 
 [Serializable]
 public struct TowerData
@@ -45,12 +46,17 @@ public class TowerStoreManager : MonoBehaviour
     public TowerPortrait SelectedTower => (_selectedIndex >= 0 && _selectedIndex < TowerList.Count) ? TowerList[_selectedIndex] : null;
     // [ADDED] safe way to read the chosen prefab even after CloseStore() destroys the portraits
     public GameObject SelectedTowerPrefab => (_selectedIndex >= 0 && _selectedIndex < towerPrefabsList.Count) ? towerPrefabsList[_selectedIndex].prefab : null;
+
+    private InputAction _moveAction;
+    
     
     // event functions
     void Awake()
     {
         if (Instance && Instance != this) Destroy(this);
         else Instance = this;
+
+        _moveAction = InputSystem.actions.FindAction("Move");
         
         if (storePanel) storePanel.SetActive(false);
         if (towerDetailsPanel) towerDetailsPanel.SetActive(false); // [ADDED]
@@ -162,20 +168,22 @@ public class TowerStoreManager : MonoBehaviour
     {
         int columns = GetGridColumns();
         int nextIndex = _hoveredIndex;
+        
+        Vector2 moveInput = _moveAction.ReadValue<Vector2>();
 
-        if (Input.GetKeyDown(KeyCode.D))
+        if (moveInput.x > 0.0f)
             nextIndex = _hoveredIndex == -1 ? 0 : (_hoveredIndex + 1) % TowerList.Count;
-        else if (Input.GetKeyDown(KeyCode.A))
+        else if (moveInput.x < 0.0f)
             nextIndex = _hoveredIndex == -1 ? 0 : (_hoveredIndex - 1 + TowerList.Count) % TowerList.Count;
-        else if (Input.GetKeyDown(KeyCode.S))
+        else if (moveInput.y < 0.0f)
             nextIndex = _hoveredIndex == -1 ? 0 : Mathf.Min(_hoveredIndex + columns, TowerList.Count - 1);
-        else if (Input.GetKeyDown(KeyCode.W))
+        else if (moveInput.y > 0.0f)
             nextIndex = _hoveredIndex == -1 ? 0 : Mathf.Max(_hoveredIndex - columns, 0);
 
         if (nextIndex != _hoveredIndex)
             HoverTower(nextIndex);
 
-        if (_hoveredIndex != -1 && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)))
+        if (_hoveredIndex != -1 && Mouse.current.leftButton.wasPressedThisFrame)//(Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)))
             SelectTower(_hoveredIndex);
     }
 

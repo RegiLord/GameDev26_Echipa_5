@@ -41,12 +41,13 @@ public class FixedCamera : MonoBehaviour
     }
 
     void Update()
-    {// public float verticalRotationSpeed = 100f;
-    // public float minPitchAngle = 30f;
-    
-        MoveCamera(); // camera movement pe planul XZ
-        RotateCamera(); // roteste camera pe planul Y al punctului (orizontal)
-        ZoomCamera(); // zoom forward (X) / backward (Z)
+    {
+        if (UIManager.State != UIManager.UIState.TowerPlaceStore)
+        {
+            MoveCamera(); // camera movement pe planul XZ
+            RotateCamera(); // roteste camera pe planul Y al punctului (orizontal)
+            ZoomCamera(); // zoom forward (X) / backward (Z)
+        }
     }
 
     
